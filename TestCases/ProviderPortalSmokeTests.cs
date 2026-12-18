@@ -1521,8 +1521,10 @@ string SessionDate, string SessionTime, string Textarea1)
 
         public static IEnumerable<TestCaseData> LoginJsonData()
         {
-            string jsonString = File.ReadAllText("C:\\Users\\dpatel\\Desktop\\Backup\\dpatel\\Documents\\qa-providerportal-automation\\ProviderPortalSmokeTest\\TestData\\DataFile.json");
-            var dataToLoad = JsonSerializer.Deserialize<List<TestCaseJsonData>>(jsonString);
+            string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+            string jsonPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "TestData", "DataFile.json");
+            string json = File.ReadAllText(jsonPath);
+            var dataToLoad = JsonSerializer.Deserialize<List<TestCaseJsonData>>(json);
             var filteredData = dataToLoad.Where(data => !string.IsNullOrEmpty(data.ProviderUsername)
                                                         && !string.IsNullOrEmpty(data.ProviderPassword)
                                                         && data.Url == "https://provider.homewoodhealth.com/");
@@ -1535,8 +1537,10 @@ string SessionDate, string SessionTime, string Textarea1)
 
         public static IEnumerable<TestCaseData> LoginJsonData1()
         {
-            string jsonString = File.ReadAllText("C:\\Users\\dpatel\\Desktop\\Backup\\dpatel\\Documents\\qa-providerportal-automation\\ProviderPortalSmokeTest\\TestData\\DataFile.json");
-            var dataToLoad = JsonSerializer.Deserialize<List<TestCaseJsonData>>(jsonString);
+            string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+            string jsonPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "TestData", "DataFile.json");
+            string json = File.ReadAllText(jsonPath);
+            var dataToLoad = JsonSerializer.Deserialize<List<TestCaseJsonData>>(json);
             var filteredData = dataToLoad.Where(data => !string.IsNullOrEmpty(data.ProviderUsername)
                                                         && !string.IsNullOrEmpty(data.ProviderPassword)
                                                         && data.Url == "https://provider.homewoodhealth.com/");
@@ -1547,8 +1551,10 @@ string SessionDate, string SessionTime, string Textarea1)
         }
         public static IEnumerable<TestCaseData> LoginJsonData2()
         {
-            string jsonString = File.ReadAllText("C:\\Users\\dpatel\\Desktop\\Backup\\dpatel\\Documents\\qa-providerportal-automation\\ProviderPortalSmokeTest\\TestData\\DataFile.json");
-            var dataToLoad = JsonSerializer.Deserialize<List<TestCaseJsonData>>(jsonString);
+            string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+            string jsonPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "TestData", "DataFile.json");
+            string json = File.ReadAllText(jsonPath);
+            var dataToLoad = JsonSerializer.Deserialize<List<TestCaseJsonData>>(json);
             var filteredData = dataToLoad.Where(data => !string.IsNullOrEmpty(data.ProviderUsername)
                                                         && !string.IsNullOrEmpty(data.ProviderPassword)
                                                         && data.Url == "https://provider.homewoodhealth.com/");
@@ -1561,8 +1567,10 @@ string SessionDate, string SessionTime, string Textarea1)
 
         public static IEnumerable<TestCaseData> LoginJsonData3()
         {
-            string jsonString = File.ReadAllText("C:\\Users\\dpatel\\Desktop\\Backup\\dpatel\\Documents\\qa-providerportal-automation\\ProviderPortalSmokeTest\\TestData\\DataFile.json");
-            var dataToLoad = JsonSerializer.Deserialize<List<TestCaseJsonData>>(jsonString);
+            string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+            string jsonPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "TestData", "DataFile.json");
+            string json = File.ReadAllText(jsonPath);
+            var dataToLoad = JsonSerializer.Deserialize<List<TestCaseJsonData>>(json);
             var filteredData = dataToLoad.Where(data => !string.IsNullOrEmpty(data.ProviderUsername)
                                                         && !string.IsNullOrEmpty(data.ProviderPassword)
                                                         && data.Url == "https://provider.homewoodhealth.com/");
