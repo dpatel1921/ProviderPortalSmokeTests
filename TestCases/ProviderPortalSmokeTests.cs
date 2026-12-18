@@ -42,21 +42,28 @@ namespace ProviderPortalSmokeTest.TestCases
         {
             var options = new ChromeOptions();
 
-            // Run headless automatically in GitHub Actions (CI="true" is set by default)
-            if (Environment.GetEnvironmentVariable("CI") == "true" ||
-                Environment.GetEnvironmentVariable("TEST_HEADLESS") == "true")
+            bool isHeadless =
+                Environment.GetEnvironmentVariable("CI") == "true" ||
+                Environment.GetEnvironmentVariable("TEST_HEADLESS") == "true";
+
+            if (isHeadless)
             {
                 options.AddArgument("--headless=new");
                 options.AddArgument("--no-sandbox");
                 options.AddArgument("--disable-dev-shm-usage");
                 options.AddArgument("--window-size=1920,1080");
             }
-            
 
-                driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(10);
+            driver = new ChromeDriver(options);
+            driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(10);
+
+            if (!isHeadless)
+            {
                 driver.Manage().Window.Maximize();
-                driver.Manage().Cookies.DeleteAllCookies();
-                  }
+            }
+
+            driver.Manage().Cookies.DeleteAllCookies();
+        }
         public class TestCaseJsonData
         {
             public string ProviderUsername { get; set; }
