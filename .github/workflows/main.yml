@@ -1,0 +1,55 @@
+name: C# Selenium Tests
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+  schedule:
+    # Runs daily at 7:00 AM EST (12:00 PM UTC)
+    - cron: '0 12 * * *'
+  workflow_dispatch: # Allows manual trigger from the Actions tab
+
+jobs:
+  run-selenium-tests:
+    # Use windows-latest if your project uses Windows-only libraries (e.g., AutoItX)
+    # Use ubuntu-latest for faster, cheaper Linux execution with headless Chrome
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x' # Match your project's target framework (e.g., 6.0.x, 8.0.x, 9.0.x)
+
+      - name: Restore dependencies
+        run: dotnet restore
+
+      - name: Build project
+        run: dotnet build --no-restore --configuration Release
+
+      - name: Run Selenium tests
+        env:
+          TEST_HEADLESS: "true"
+          APP_URL: ${{ secrets.APP_URL }}
+          TEST_USERNAME: ${{ secrets.TEST_USERNAME }}
+          TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
+        run: >
+          dotnet test
+          --no-build
+          --configuration Release
+          --logger "trx;LogFileName=test-results.trx"
+          --results-directory ./TestResults
+
+      - name: Upload test results & screenshots
+        if: always() # Runs even if tests fail
+        uses: actions/upload-artifact@v4
+        with:
+          name: selenium-test-results
+          path: |
+            ./TestResults/**/*.trx
+            ./TestResults/**/*.png
+          retention-days: 14
