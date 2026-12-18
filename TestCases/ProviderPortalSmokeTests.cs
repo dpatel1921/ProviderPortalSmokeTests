@@ -30,6 +30,10 @@ namespace ProviderPortalSmokeTest.TestCases
         {
             //Initialize ExtentReports instance
             extent = ExtentManager.GetReporter();
+            if (extent == null)
+            {
+                throw new InvalidOperationException("ExtentManager.GetReporter() returned null.");
+            }
         }
 
         // SetUp method to initialize the ChromeDriver
@@ -47,14 +51,12 @@ namespace ProviderPortalSmokeTest.TestCases
                 options.AddArgument("--disable-dev-shm-usage");
                 options.AddArgument("--window-size=1920,1080");
             }
-            else
-            {
+            
 
                 driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(10);
                 driver.Manage().Window.Maximize();
                 driver.Manage().Cookies.DeleteAllCookies();
-            }
-        }
+                  }
         public class TestCaseJsonData
         {
             public string ProviderUsername { get; set; }
@@ -1515,10 +1517,11 @@ string SessionDate, string SessionTime, string Textarea1)
             {
                 test.Pass("Test Passed");
             }
-
-            // Quit and dispose the driver
-            driver.Quit();
-            driver.Dispose();
+            if (driver != null)
+            {
+                driver.Quit();
+                driver.Dispose();
+            }
         }
         private void TryClick(IWebElement element)
         {
