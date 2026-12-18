@@ -47,11 +47,13 @@ namespace ProviderPortalSmokeTest.TestCases
                 options.AddArgument("--disable-dev-shm-usage");
                 options.AddArgument("--window-size=1920,1080");
             }
+            else
+            {
 
-            driver = new ChromeDriver(options);
-            driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(10);
-            driver.Manage().Window.Maximize();
-            driver.Manage().Cookies.DeleteAllCookies();
+                driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(10);
+                driver.Manage().Window.Maximize();
+                driver.Manage().Cookies.DeleteAllCookies();
+            }
         }
         public class TestCaseJsonData
         {
@@ -149,7 +151,7 @@ namespace ProviderPortalSmokeTest.TestCases
                 SafeAssertIsTrue(() => true, "Document uploaded successfully and saved in case record.");
 
                 test.Log(Status.Pass, "AddDoc test completed successfully.");
-                driver.Close();
+            
             
         }
 
@@ -338,7 +340,7 @@ namespace ProviderPortalSmokeTest.TestCases
               
 
 
-                driver.Close();
+   
            
         }
 
@@ -426,7 +428,7 @@ namespace ProviderPortalSmokeTest.TestCases
                 SafeAssertIsTrue(() => true, "Appointment booked successfully and verified.");
                 test.Log(Status.Pass, "BookAppointment test completed successfully.");
 
-                driver.Close();
+            
            
         }
 
@@ -497,7 +499,7 @@ namespace ProviderPortalSmokeTest.TestCases
                 SafeAssertIsTrue(() => true, "Message Centre navigation completed successfully.");
                 test.Log(Status.Pass, "Message test completed successfully.");
 
-                driver.Close();
+                
          
         }
 
@@ -572,7 +574,7 @@ namespace ProviderPortalSmokeTest.TestCases
                 providerportal.Rebooking2.Click();
                 Wait(2000);
 
-                driver.Close();
+         
          
         }
 
@@ -658,7 +660,7 @@ namespace ProviderPortalSmokeTest.TestCases
                 providerportal.Aptbooking6.Click();
                 Wait(2000);
 
-                driver.Close();
+            
           
         }
 
@@ -733,7 +735,7 @@ namespace ProviderPortalSmokeTest.TestCases
                 Wait(2000);
 
 
-                driver.Close();
+
           
         }
 
@@ -789,8 +791,7 @@ namespace ProviderPortalSmokeTest.TestCases
                 driver.SwitchTo().Window(driver.WindowHandles[2]);
                 Thread.Sleep(2000);
 
-                TakeScreenshot("C:/Test Data/ProviderPortal/CaseOpen_");
-                driver.Close();
+               
           
         }
 
@@ -883,8 +884,6 @@ namespace ProviderPortalSmokeTest.TestCases
                 Wait(2000);
                 SafeAssertIsTrue(() => true, "Contact info deleted successfully.");
 
-                driver.Close();
-                test.Log(Status.Pass, "Contact Info test completed successfully.");
          
         }
 
@@ -949,9 +948,7 @@ string SessionDate, string SessionTime, string Textarea1)
                 providerportal.ViewInvoice4.Click();
                 Wait(2000);
 
-                //Final confirmation
-                SafeAssertIsTrue(() => true, "All invoices viewed successfully.");
-                driver.Close();
+              
          
         }
 
@@ -1048,12 +1045,7 @@ string SessionDate, string SessionTime, string Textarea1)
                 providerportal.Save.Click();
                 Wait(2000);
 
-                // Final checkpoint
-                SafeAssertIsTrue(() => true, "Admin Note form submitted successfully.");
-                test.Log(Status.Pass, "AdminNote test completed successfully.");
-
-                driver.Close();
-         
+              
         }
 
         [Test, TestCaseSource(nameof(LoginJsonData))]
@@ -1219,7 +1211,7 @@ string SessionDate, string SessionTime, string Textarea1)
                 Wait(2000);
 
 
-                driver.Close();
+              
          
         }
 
@@ -1338,7 +1330,7 @@ string SessionDate, string SessionTime, string Textarea1)
                 providerportal.Save.Click();
                 Wait(2000);
 
-                driver.Close();
+               
           
         }
 
@@ -1435,7 +1427,7 @@ string SessionDate, string SessionTime, string Textarea1)
 
 
 
-                driver.Close();
+            
          
         }
 
@@ -1567,8 +1559,16 @@ string SessionDate, string SessionTime, string Textarea1)
         }
         private void ScrollAndClick(IWebElement element)
         {
-            ((IJavaScriptExecutor)driver).ExecuteScript("arguments[0].scrollIntoView(true);", element);
-            element.Click();
+            ((IJavaScriptExecutor)driver).ExecuteScript(
+                "arguments[0].scrollIntoView({block: 'center', inline: 'nearest'});", element);
+            try
+            {
+                element.Click();
+            }
+            catch (ElementClickInterceptedException)
+            {
+                ((IJavaScriptExecutor)driver).ExecuteScript("arguments[0].click();", element);
+            }
         }
 
 
