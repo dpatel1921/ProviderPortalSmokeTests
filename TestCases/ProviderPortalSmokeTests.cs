@@ -73,8 +73,7 @@ namespace ProviderPortalSmokeTest.TestCases
         public void AddDoc(string ProviderUsername, string ProviderPassword, string Url, string SecurityAnswer,
                      string CaseID4, string SessionDate, string SessionTime, string Textarea1)
         {
-            try
-            {
+           
                 test = extent.CreateTest(TestContext.CurrentContext.Test.Name);
 
                 // --- NAVIGATE TO PROVIDER PORTAL ---
@@ -151,20 +150,13 @@ namespace ProviderPortalSmokeTest.TestCases
 
                 test.Log(Status.Pass, "AddDoc test completed successfully.");
                 driver.Close();
-            }
-            catch (Exception ex)
-            {
-                test?.Log(Status.Fail, $"Exception during AddDoc test: {ex.Message}");
-                TakeScreenshot("AddDoc_Failure_");
-                Console.WriteLine("Exception caught during test execution: " + ex.Message);
-            }
+            
         }
 
         [Test, TestCaseSource(nameof(LoginJsonData1))]
         public void Dashboard(string ProviderUsername, string ProviderPassword, string Url, string SecurityAnswer)
         {
-            try
-            {
+            
                 test = extent.CreateTest(TestContext.CurrentContext.Test.Name);
 
 
@@ -258,20 +250,14 @@ namespace ProviderPortalSmokeTest.TestCases
 
 
 
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Exception caught during test execution: " + ex.Message);
-                // Log or handle exceptions without throwing to prevent test from failing
-            }
+           
         }
 
         [Test, TestCaseSource(nameof(LoginJsonData2))]
         public void Documentinfo(string ProviderUsername, string ProviderPassword, string Url, string SecurityAnswer, string CaseID4,
    string SessionDate, string SessionTime, string Textarea1)
         {
-            try
-            {
+           
                 test = extent.CreateTest(TestContext.CurrentContext.Test.Name);
                 // Navigate to the provided URL
                 driver.Navigate().GoToUrl(Url);
@@ -353,19 +339,13 @@ namespace ProviderPortalSmokeTest.TestCases
 
 
                 driver.Close();
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Exception caught during test execution: " + ex.Message);
-            }
+           
         }
 
         [Test, TestCaseSource(nameof(LoginJsonData2))]
         public void BookAppointment(string ProviderUsername, string ProviderPassword, string Url, string SecurityAnswer,
                            string CaseID, string SessionDate, string SessionTime, string Textarea1)
         {
-            try
-            {
                 test = extent.CreateTest(TestContext.CurrentContext.Test.Name);
 
                 // --- NAVIGATE TO PROVIDER PORTAL ---
@@ -447,21 +427,14 @@ namespace ProviderPortalSmokeTest.TestCases
                 test.Log(Status.Pass, "BookAppointment test completed successfully.");
 
                 driver.Close();
-            }
-            catch (Exception ex)
-            {
-                test?.Log(Status.Fail, $"Exception during BookAppointment test: {ex.Message}");
-                TakeScreenshot("BookAppointment_Failure_");
-                Console.WriteLine("Exception caught during test execution: " + ex.Message);
-            }
+           
         }
 
         [Test, TestCaseSource(nameof(LoginJsonData2))]
         public void Message(string ProviderUsername, string ProviderPassword, string Url, string SecurityAnswer,
                     string CaseID4, string SessionDate, string SessionTime, string Textarea1)
         {
-            try
-            {
+           
                 test = extent.CreateTest(TestContext.CurrentContext.Test.Name);
 
                 // --- NAVIGATE TO PROVIDER PORTAL ---
@@ -525,13 +498,7 @@ namespace ProviderPortalSmokeTest.TestCases
                 test.Log(Status.Pass, "Message test completed successfully.");
 
                 driver.Close();
-            }
-            catch (Exception ex)
-            {
-                test?.Log(Status.Fail, $"Exception during Message test: {ex.Message}");
-                TakeScreenshot("Message_Failure_");
-                Console.WriteLine("Exception caught during test execution: " + ex.Message);
-            }
+         
         }
 
 
@@ -539,8 +506,7 @@ namespace ProviderPortalSmokeTest.TestCases
         public void RebookAppointment(string ProviderUsername, string ProviderPassword, string Url, string SecurityAnswer, string CaseID,
     string SessionDate, string SessionTime, string Textarea1)
         {
-            try
-            {
+           
                 test = extent.CreateTest(TestContext.CurrentContext.Test.Name);
                 // Navigate to the provided URL
                 // --- LOGIN SEQUENCE ---
@@ -607,11 +573,7 @@ namespace ProviderPortalSmokeTest.TestCases
                 Wait(2000);
 
                 driver.Close();
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Exception caught during test execution: " + ex.Message);
-            }
+         
         }
 
 
@@ -619,8 +581,7 @@ namespace ProviderPortalSmokeTest.TestCases
         public void FilterBooking(string ProviderUsername, string ProviderPassword, string Url, string SecurityAnswer, string CaseID,
    string SessionDate, string SessionTime, string Textarea1)
         {
-            try
-            {
+            
                 test = extent.CreateTest(TestContext.CurrentContext.Test.Name);
                 // Navigate to the provided URL
                 // --- LOGIN SEQUENCE ---
@@ -698,11 +659,7 @@ namespace ProviderPortalSmokeTest.TestCases
                 Wait(2000);
 
                 driver.Close();
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Exception caught during test execution: " + ex.Message);
-            }
+          
         }
 
        
@@ -710,8 +667,7 @@ namespace ProviderPortalSmokeTest.TestCases
         public void ProfileView(string ProviderUsername, string ProviderPassword, string Url, string SecurityAnswer, string CaseID,
    string SessionDate, string SessionTime, string Textarea1)
         {
-            try
-            {
+            
                 test = extent.CreateTest(TestContext.CurrentContext.Test.Name);
                 // Navigate to the provided URL
                 // --- LOGIN SEQUENCE ---
@@ -778,11 +734,7 @@ namespace ProviderPortalSmokeTest.TestCases
 
 
                 driver.Close();
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Exception caught during test execution: " + ex.Message);
-            }
+          
         }
 
        
@@ -790,8 +742,7 @@ namespace ProviderPortalSmokeTest.TestCases
         [Test, TestCaseSource(nameof(LoginJsonData3))]
         public void SearchInfo(string ProviderUsername, string ProviderPassword, string Url, string SecurityAnswer, string CaseID)
         {
-            try
-            {
+           
                 test = extent.CreateTest(TestContext.CurrentContext.Test.Name);
 
                 // Navigate to the provided URL
@@ -840,12 +791,7 @@ namespace ProviderPortalSmokeTest.TestCases
 
                 TakeScreenshot("C:/Test Data/ProviderPortal/CaseOpen_");
                 driver.Close();
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Exception caught during test execution: " + ex.Message);
-                // Log or handle exceptions without throwing to prevent test from failing
-            }
+          
         }
 
         [Test, TestCaseSource(nameof(LoginJsonData2))]
@@ -853,9 +799,7 @@ namespace ProviderPortalSmokeTest.TestCases
    string ProviderUsername, string ProviderPassword, string Url, string SecurityAnswer,
    string CaseID4, string SessionDate, string SessionTime, string Textarea1)
         {
-            try
-            {
-                test = extent.CreateTest(TestContext.CurrentContext.Test.Name);
+              test = extent.CreateTest(TestContext.CurrentContext.Test.Name);
 
                 // --- NAVIGATE TO PORTAL ---
                 driver.Navigate().GoToUrl(Url);
@@ -941,21 +885,14 @@ namespace ProviderPortalSmokeTest.TestCases
 
                 driver.Close();
                 test.Log(Status.Pass, "Contact Info test completed successfully.");
-            }
-            catch (Exception ex)
-            {
-                test?.Log(Status.Fail, $"Exception during test execution: {ex.Message}");
-                TakeScreenshot("ContactInfo_Failure_");
-                Console.WriteLine("Exception caught during test execution: " + ex.Message);
-            }
+         
         }
 
         [Test, TestCaseSource(nameof(LoginJsonData2))]
         public void ViewInvoice(string ProviderUsername, string ProviderPassword, string Url, string SecurityAnswer, string CaseID4,
 string SessionDate, string SessionTime, string Textarea1)
         {
-            try
-            {
+            
                 test = extent.CreateTest(TestContext.CurrentContext.Test.Name);
 
                 // --- NAVIGATE TO PORTAL ---
@@ -1015,21 +952,14 @@ string SessionDate, string SessionTime, string Textarea1)
                 //Final confirmation
                 SafeAssertIsTrue(() => true, "All invoices viewed successfully.");
                 driver.Close();
-            }
-            catch (Exception ex)
-            {
-                test?.Log(Status.Fail, $"Exception during test execution: {ex.Message}");
-                Console.WriteLine("Exception caught during test execution: " + ex.Message);
-                TakeScreenshot("ViewInvoice_Failure_");
-            }
+         
         }
 
         [Test, TestCaseSource(nameof(LoginJsonData))]
         public void AdminNote(string ProviderUsername, string ProviderPassword, string Url, string SecurityAnswer,
                        string CaseID4, string SessionDate, string SessionTime, string Textarea1)
         {
-            try
-            {
+           
                 test = extent.CreateTest(TestContext.CurrentContext.Test.Name);
 
                 // --- NAVIGATE TO PROVIDER PORTAL ---
@@ -1123,21 +1053,14 @@ string SessionDate, string SessionTime, string Textarea1)
                 test.Log(Status.Pass, "AdminNote test completed successfully.");
 
                 driver.Close();
-            }
-            catch (Exception ex)
-            {
-                test?.Log(Status.Fail, $"Exception during AdminNote test: {ex.Message}");
-                TakeScreenshot("AdminNote_Failure_");
-                Console.WriteLine("Exception caught during test execution: " + ex.Message);
-            }
+         
         }
 
         [Test, TestCaseSource(nameof(LoginJsonData))]
         public void OAAT(string ProviderUsername, string ProviderPassword, string Url, string SecurityAnswer, string CaseID2,
    string SessionDate, string SessionTime, string Textarea1)
         {
-            try
-            {
+         
                 test = extent.CreateTest(TestContext.CurrentContext.Test.Name);
                 // Navigate to the provided URL
                 // --- LOGIN SEQUENCE ---
@@ -1297,19 +1220,14 @@ string SessionDate, string SessionTime, string Textarea1)
 
 
                 driver.Close();
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Exception caught during test execution: " + ex.Message);
-            }
+         
         }
 
         [Test, TestCaseSource(nameof(LoginJsonData))]
         public void CaseReview(string ProviderUsername, string ProviderPassword, string Url, string SecurityAnswer, string CaseID4,
    string SessionDate, string SessionTime, string Textarea1)
         {
-            try
-            {
+            
                 test = extent.CreateTest(TestContext.CurrentContext.Test.Name);
                 // Navigate to the provided URL
                 // --- NAVIGATE TO PROVIDER PORTAL ---
@@ -1421,19 +1339,14 @@ string SessionDate, string SessionTime, string Textarea1)
                 Wait(2000);
 
                 driver.Close();
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Exception caught during test execution: " + ex.Message);
-            }
+          
         }
 
         [Test, TestCaseSource(nameof(LoginJsonData))]
         public void TravelExpense(string ProviderUsername, string ProviderPassword, string Url, string SecurityAnswer, string CaseID5,
    string SessionDate, string SessionTime, string Textarea1)
         {
-            try
-            {
+           
                 test = extent.CreateTest(TestContext.CurrentContext.Test.Name);
                 // Navigate to the provided URL
                 // --- LOGIN SEQUENCE ---
@@ -1523,11 +1436,7 @@ string SessionDate, string SessionTime, string Textarea1)
 
 
                 driver.Close();
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Exception caught during test execution: " + ex.Message);
-            }
+         
         }
 
         public static IEnumerable<TestCaseData> LoginJsonData()
