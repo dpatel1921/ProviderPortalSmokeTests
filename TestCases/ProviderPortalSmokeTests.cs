@@ -36,8 +36,19 @@ namespace ProviderPortalSmokeTest.TestCases
         [SetUp]
         public void Initialize()
         {
-            // Initialize ChromeDriver and set implicit wait
-            driver = new ChromeDriver();
+            var options = new ChromeOptions();
+
+            // Run headless automatically in GitHub Actions (CI="true" is set by default)
+            if (Environment.GetEnvironmentVariable("CI") == "true" ||
+                Environment.GetEnvironmentVariable("TEST_HEADLESS") == "true")
+            {
+                options.AddArgument("--headless=new");
+                options.AddArgument("--no-sandbox");
+                options.AddArgument("--disable-dev-shm-usage");
+                options.AddArgument("--window-size=1920,1080");
+            }
+
+            driver = new ChromeDriver(options);
             driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(10);
             driver.Manage().Window.Maximize();
             driver.Manage().Cookies.DeleteAllCookies();
